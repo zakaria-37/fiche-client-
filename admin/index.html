@@ -102,8 +102,8 @@ details.edit[open] summary::before{content:"－ ";}
     <img src="../logo.svg" alt="Maria Bag">
     <h1>Suivi des contacts</h1>
     <p>FPA 2026 · Espace réservé à l'équipe</p>
-    <div class="f"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></div>
-    <div class="f"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <input id="em" type="email" autocomplete="username" value="contact@mariabag.com" hidden>
+    <div class="f"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required autofocus></div>
     <button class="btn dark w" id="lbtn">Se connecter</button>
     <div class="msg" id="lmsg"></div>
     <button type="button" class="link" id="forgot">Mot de passe oublié ?</button>
@@ -176,10 +176,9 @@ sb.auth.onAuthStateChange((ev)=>{ if(ev==='PASSWORD_RECOVERY'){ recovering=true;
 function showNewPw(){ $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('loginForm').classList.add('hidden'); $('newpwForm').classList.remove('hidden'); }
 $('forgot').onclick = async ()=>{
   const em = $('em').value.trim(); const m=$('lmsg'); m.classList.remove('ok');
-  if(!em){ m.textContent='Écrivez d\'abord votre e-mail ci-dessus.'; return; }
   const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: ADMIN_URL });
   if(error){ m.textContent='Envoi impossible : '+error.message; return; }
-  m.classList.add('ok'); m.textContent='E-mail envoyé. Ouvrez le lien reçu pour choisir votre mot de passe.';
+  m.classList.add('ok'); m.textContent='Un lien a été envoyé à contact@mariabag.com pour choisir un nouveau mot de passe.';
 };
 $('newpwForm').addEventListener('submit', async e=>{
   e.preventDefault(); const m=$('npmsg'); m.classList.remove('ok');
@@ -204,7 +203,7 @@ $('loginForm').addEventListener('submit', async e=>{
   e.preventDefault(); $('lmsg').textContent=''; $('lbtn').disabled=true;
   const { data, error } = await sb.auth.signInWithPassword({ email:$('em').value.trim(), password:$('pw').value });
   $('lbtn').disabled=false;
-  if(error){ $('lmsg').textContent = 'E-mail ou mot de passe incorrect.'; return; }
+  if(error){ $('lmsg').textContent = 'Mot de passe incorrect.'; return; }
   start(data.session);
 });
 $('logout').onclick = async ()=>{ await sb.auth.signOut(); location.reload(); };
