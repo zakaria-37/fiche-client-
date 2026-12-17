@@ -267,7 +267,7 @@ function filtered(){
 function card(r){
   const wa = intlPhone(r.telephone);
   const prenom = (r.nom||'').split(' ')[0];
-  const waMsg = encodeURIComponent(`Bonjour ${prenom}, c'est l'équipe Maria Bag. Merci pour votre visite à notre stand à la FPA 2026. Voici notre catalogue 2026 : https://drive.google.com/file/d/1yBeeRc9RP6dxIwJMu9CJOrzvafWCMcHL/view . Nous restons à votre disposition pour vos commandes.`);
+  const waMsg = encodeURIComponent(`Bonjour ${prenom}, c'est l'équipe Maria Bag. Merci pour votre visite à notre stand à la FPA 2026. Voici notre catalogue 2026 : https://catalogue-maria.onrender.com/ . Nous restons à votre disposition pour vos commandes.`);
   const late = isLate(r);
   return `<article class="c ${r.interet==='Très intéressé'?'hot':''} ${late?'late':''} ${isDone(r)?'done':''}" data-id="${r.id}">
     <div class="ch">
