@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0f0f0f; --paper:#ffffff; --sand:#f5f1ea; --line:#e3ddd1;
-  --gold:#a8834f; --gold-d:#7d5f33; --muted:#5f5a52; --err:#b3261e;
+  --ink:#0f0f0f; --paper:#ffffff; --sand:#f2f2f2; --line:#dcdcdc;
+  --gold:#ffffff; --gold-d:#0f0f0f; --muted:#5c5c5c; --err:#b3261e;
   --r:14px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -27,7 +27,7 @@ button,input,textarea{font:inherit;color:inherit}
 #intro svg{width:min(62vw,300px);height:auto;overflow:visible}
 #intro .sym{fill:transparent;stroke:var(--gold);stroke-width:3;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.5s cubic-bezier(.65,0,.35,1) .2s forwards, fillin .6s ease 1.5s forwards}
 #intro .txt{fill:#fff;opacity:0;transform:translateY(18px);animation:rise .7s ease 1.7s forwards}
-#intro .tag{color:#cfc8bb;font-size:12px;letter-spacing:4px;text-transform:uppercase;opacity:0;animation:fade .6s ease 2.2s forwards}
+#intro .tag{color:#bdbdbd;font-size:12px;letter-spacing:4px;text-transform:uppercase;opacity:0;animation:fade .6s ease 2.2s forwards}
 #intro .bar{width:120px;height:2px;background:#2a2a2a;overflow:hidden;opacity:0;animation:fade .3s ease 2.2s forwards}
 #intro .bar i{display:block;height:100%;width:0;background:var(--gold);animation:load .9s ease 2.3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -39,9 +39,9 @@ button,input,textarea{font:inherit;color:inherit}
 /* ---------- Header ---------- */
 header.hero{background:var(--ink);color:#fff;padding:28px 20px 70px;text-align:center}
 header.hero img{width:120px;filter:invert(1);display:block;margin:0 auto 18px}
-.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#bdbdbd}
 header.hero h1{font-family:Lora,Georgia,serif;font-weight:500;font-size:clamp(26px,6vw,36px);line-height:1.15;margin:10px auto 10px;max-width:560px}
-header.hero p{margin:0 auto;max-width:460px;color:#cfc8bb;font-size:14px;line-height:1.6}
+header.hero p{margin:0 auto;max-width:460px;color:#c8c8c8;font-size:14px;line-height:1.6}
 
 main{max-width:620px;margin:-46px auto 0;padding:0 14px 40px;position:relative}
 .card{background:var(--paper);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.08);padding:22px 18px}
@@ -50,7 +50,7 @@ main{max-width:620px;margin:-46px auto 0;padding:0 14px 40px;position:relative}
 /* progress */
 .steps{display:flex;gap:6px;margin-bottom:22px}
 .steps i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
-.steps i.on{background:var(--gold)}
+.steps i.on{background:var(--ink)}
 
 .step{display:none;animation:in .45s ease}
 .step.active{display:block}
@@ -63,7 +63,7 @@ main{max-width:620px;margin:-46px auto 0;padding:0 14px 40px;position:relative}
 .q .req{color:var(--gold-d)}
 input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],textarea{
   width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 14px;font-size:16px;outline:none;transition:border-color .2s, box-shadow .2s}
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(168,131,79,.15)}
+input:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,0,0,.08)}
 textarea{min-height:96px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr;gap:0 14px}
 @media(min-width:520px){.row2{grid-template-columns:1fr 1fr}}
@@ -71,7 +71,7 @@ textarea{min-height:96px;resize:vertical}
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;min-height:46px;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .18s}
-.chip:hover{border-color:#cbbfa9}
+.chip:hover{border-color:#9a9a9a}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip[aria-pressed=true]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .chips.big .chip{flex:1 1 calc(50% - 8px);justify-content:center;padding:16px 10px;font-weight:600;font-size:15.5px;border-radius:14px}
@@ -98,7 +98,7 @@ details.staff[open] summary::after{content:" −"}
 /* done */
 .done{text-align:center;padding:12px 4px}
 .check{width:76px;height:76px;margin:6px auto 16px}
-.check circle{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:226;stroke-dashoffset:226;animation:draw .7s ease forwards}
+.check circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:226;stroke-dashoffset:226;animation:draw .7s ease forwards}
 .check path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .4s ease .6s forwards}
 .done h2{font-family:Lora,Georgia,serif;font-weight:500;font-size:24px;margin:0 0 8px}
 .done p{color:var(--muted);margin:0 0 22px;font-size:14.5px;line-height:1.6}
