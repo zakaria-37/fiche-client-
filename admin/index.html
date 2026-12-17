@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria Bag · Suivi contacts FPA 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--ink:#0f0f0f;--paper:#fff;--bg:#f2f2f2;--line:#dcdcdc;--muted:#5c5c5c;--soft:#f6f6f6;--err:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.hidden{display:none!important}
+
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--ink)}
+.lcard{background:#fff;border-radius:20px;padding:30px 24px;width:100%;max-width:380px}
+.lcard img{width:110px;display:block;margin:0 auto 18px}
+.lcard h1{font-family:Lora,Georgia,serif;font-weight:500;font-size:22px;text-align:center;margin:0 0 4px}
+.lcard p{text-align:center;color:var(--muted);font-size:13px;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:15px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.f{margin-bottom:14px}
+.btn{border:0;border-radius:12px;padding:12px 16px;min-height:46px;font-weight:600;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.line{background:#fff;border:1.5px solid var(--ink)}
+.btn.soft{background:var(--soft);border:1.5px solid var(--line)}
+.btn.w{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.msg{color:var(--err);font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+
+/* app */
+header.top{background:var(--ink);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header.top img{height:34px;filter:invert(1)}
+header.top .t{flex:1;min-width:0}
+header.top .t b{display:block;font-size:15px}
+header.top .t span{font-size:11.5px;color:#bdbdbd}
+header.top .btn{min-height:38px;padding:8px 12px;font-size:13px}
+header.top .btn.ghost{background:transparent;color:#fff;border:1.5px solid #444}
+
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{background:#fff;border-radius:16px;padding:14px 16px;border:1.5px solid transparent;cursor:pointer;text-align:left}
+.kpi.on{border-color:var(--ink)}
+.kpi .n{font-family:Lora,Georgia,serif;font-size:30px;line-height:1.1}
+.kpi .l{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.kpi.dark{background:var(--ink);color:#fff}.kpi.dark .l{color:#bdbdbd}
+
+.bar{background:#fff;border-radius:16px;padding:12px;display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+@media(min-width:760px){.bar{grid-template-columns:2fr 1fr 1fr 1fr auto auto}}
+.bar input,.bar select{padding:10px 12px;font-size:14px}
+
+.count{font-size:13px;color:var(--muted);margin:4px 2px 10px}
+.list{display:flex;flex-direction:column;gap:10px}
+.c{background:#fff;border-radius:16px;padding:16px;border-left:5px solid var(--line)}
+.c.hot{border-left-color:var(--ink)}
+.c.late{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.c.done{opacity:.72}
+.ch{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.nm{font-weight:700;font-size:16.5px}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+.tag.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag.o{border-color:var(--ink)}
+.meta{font-size:12px;color:var(--muted);text-align:right}
+@media(max-width:520px){.meta{text-align:left}}
+.late-b{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .btn{min-height:42px;padding:9px 14px;font-size:13.5px}
+.note{font-size:13px;background:var(--soft);border-radius:10px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
+details.edit{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.edit summary{cursor:pointer;font-weight:600;font-size:13.5px;list-style:none;padding:4px 0}
+details.edit summary::-webkit-details-marker{display:none}
+details.edit summary::before{content:"＋ ";}
+details.edit[open] summary::before{content:"－ ";}
+.eg{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:620px){.eg{grid-template-columns:1fr 1fr}}
+.eg .full{grid-column:1/-1}
+.eg textarea{min-height:80px}
+.empty{background:#fff;border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:50;display:none;max-width:92vw}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" class="hidden">
+  <form class="lcard" id="loginForm">
+    <img src="../logo.svg" alt="Maria Bag">
+    <h1>Suivi des contacts</h1>
+    <p>FPA 2026 · Espace réservé à l'équipe</p>
+    <div class="f"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="f"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn dark w" id="lbtn">Se connecter</button>
+    <div class="msg" id="lmsg"></div>
+  </form>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+  <header class="top">
+    <img src="../logo.svg" alt="Maria Bag">
+    <div class="t"><b>Contacts FPA 2026</b><span id="who"></span></div>
+    <button class="btn ghost" id="refresh" title="Actualiser">Actualiser</button>
+    <button class="btn ghost" id="logout">Quitter</button>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="bar">
+      <input id="q" type="search" placeholder="Rechercher : nom, société, téléphone, wilaya…">
+      <select id="fType"><option value="">Tous les types</option><option>Client</option><option>Fournisseur</option><option>Revendeur</option><option>Autre</option></select>
+      <select id="fInt"><option value="">Tout intérêt</option><option>Très intéressé</option><option>Intéressé</option><option>À relancer plus tard</option><option value="__none">Non noté</option></select>
+      <select id="sort"><option value="prio">Tri : priorité</option><option value="recent">Plus récents</option><option value="due">Date de relance</option><option value="name">Nom A → Z</option></select>
+      <button class="btn soft" id="csv">Exporter Excel</button>
+    </div>
+
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const sb = supabase.createClient("https://avyuxzrgmgabshuyuveg.supabase.co","sb_publishable_N06fgCJa8dV-BpmdvR7FDQ_brlfM3Ad");
+const T = "fpa_2026_contacts";
+const STATUTS = ['À contacter','Contacté','Devis envoyé','RDV fixé','Gagné','Perdu'];
+const INT_RANK = {'Très intéressé':0,'Intéressé':1,'À relancer plus tard':2};
+let rows = [], statFilter = '';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){ const t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display='none',3000); }
+const today = () => new Date().toISOString().slice(0,10);
+const fmtDate = d => d ? new Date(d).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+const fmtDT = d => d ? new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+function intlPhone(p){
+  let d = String(p||'').replace(/\D/g,'');
+  if(d.startsWith('00')) d = d.slice(2);
+  if(d.startsWith('213')) return d;
+  if(d.startsWith('0')) return '213' + d.slice(1);
+  return d.length===9 ? '213'+d : d;
+}
+const isDone = r => r.statut==='Gagné' || r.statut==='Perdu';
+const isLate = r => r.a_faire_avant && r.a_faire_avant < today() && !isDone(r);
+
+/* ---------- auth ---------- */
+async function boot(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(session) start(session); else { $('login').classList.remove('hidden'); $('app').classList.add('hidden'); }
+}
+$('loginForm').addEventListener('submit', async e=>{
+  e.preventDefault(); $('lmsg').textContent=''; $('lbtn').disabled=true;
+  const { data, error } = await sb.auth.signInWithPassword({ email:$('em').value.trim(), password:$('pw').value });
+  $('lbtn').disabled=false;
+  if(error){ $('lmsg').textContent = 'E-mail ou mot de passe incorrect.'; return; }
+  start(data.session);
+});
+$('logout').onclick = async ()=>{ await sb.auth.signOut(); location.reload(); };
+
+async function start(session){
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('who').textContent = session.user.email;
+  await load();
+}
+
+/* ---------- data ---------- */
+async function load(){
+  const { data, error } = await sb.from(T).select('*').order('created_at',{ascending:false});
+  if(error){ toast('Erreur de chargement : '+error.message); return; }
+  rows = data || [];
+  if(rows.length===0){
+    const { data: ok } = await sb.rpc('is_fpa_admin');
+    if(ok===false){ $('list').innerHTML = '<div class="empty">Ce compte n\'a pas accès aux contacts FPA 2026.</div>'; $('kpis').innerHTML=''; $('count').textContent=''; return; }
+  }
+  render();
+}
+$('refresh').onclick = ()=>{ load().then(()=>toast('Liste actualisée')); };
+
+async function save(id, patch, msg){
+  const { error } = await sb.from(T).update(patch).eq('id', id);
+  if(error){ toast('Enregistrement impossible : '+error.message); return false; }
+  Object.assign(rows.find(r=>r.id===id), patch);
+  toast(msg || 'Enregistré'); render(); return true;
+}
+
+/* ---------- render ---------- */
+function kpis(){
+  const k = [
+    ['', 'Total', rows.length, true],
+    ['À contacter', 'À contacter', rows.filter(r=>r.statut==='À contacter').length],
+    ['__hot', 'Très intéressés', rows.filter(r=>r.interet==='Très intéressé' && !isDone(r)).length],
+    ['__late', 'En retard', rows.filter(isLate).length],
+    ['Gagné', 'Gagnés', rows.filter(r=>r.statut==='Gagné').length],
+  ];
+  $('kpis').innerHTML = k.map(([v,l,n,dark])=>`<button class="kpi ${dark?'dark':''} ${statFilter===v?'on':''}" data-f="${v}"><div class="n">${n}</div><div class="l">${l}</div></button>`).join('');
+  $('kpis').querySelectorAll('.kpi').forEach(b=>b.onclick=()=>{ statFilter = (statFilter===b.dataset.f ? '' : b.dataset.f); render(); });
+}
+function filtered(){
+  const q = $('q').value.trim().toLowerCase(), ty=$('fType').value, it=$('fInt').value, s=$('sort').value;
+  let r = rows.filter(x=>{
+    if(statFilter==='__hot' && !(x.interet==='Très intéressé' && !isDone(x))) return false;
+    if(statFilter==='__late' && !isLate(x)) return false;
+    if(statFilter && !statFilter.startsWith('__') && x.statut!==statFilter) return false;
+    if(ty && x.type_contact!==ty) return false;
+    if(it==='__none' && x.interet) return false;
+    if(it && it!=='__none' && x.interet!==it) return false;
+    if(q && ![x.nom,x.societe,x.telephone,x.wilaya,x.email,x.fonction,(x.produits||[]).join(' ')].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const prio = x => (isDone(x)?100:0) + (isLate(x)?-10:0) + (INT_RANK[x.interet] ?? 3) + (x.statut==='À contacter'?0:0.5);
+  if(s==='prio') r.sort((a,b)=>prio(a)-prio(b) || b.created_at.localeCompare(a.created_at));
+  if(s==='due') r.sort((a,b)=>(a.a_faire_avant||'9999').localeCompare(b.a_faire_avant||'9999'));
+  if(s==='name') r.sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  return r;
+}
+function card(r){
+  const wa = intlPhone(r.telephone);
+  const prenom = (r.nom||'').split(' ')[0];
+  const waMsg = encodeURIComponent(`Bonjour ${prenom}, c'est l'équipe Maria Bag. Merci pour votre visite à notre stand à la FPA 2026. Voici notre catalogue 2026 : https://drive.google.com/file/d/1yBeeRc9RP6dxIwJMu9CJOrzvafWCMcHL/view . Nous restons à votre disposition pour vos commandes.`);
+  const late = isLate(r);
+  return `<article class="c ${r.interet==='Très intéressé'?'hot':''} ${late?'late':''} ${isDone(r)?'done':''}" data-id="${r.id}">
+    <div class="ch">
+      <div>
+        <div class="nm">${esc(r.nom)}</div>
+        <div class="sub">${esc([r.fonction, r.societe, r.wilaya].filter(Boolean).join(' · ')) || '—'}</div>
+      </div>
+      <div class="meta">Fiche n° ${r.id} · ${fmtDT(r.created_at)}<br>${r.a_faire_avant?`Relance avant le <b>${fmtDate(r.a_faire_avant)}</b>`:''}${late?'<br><span class="late-b">En retard</span>':''}</div>
+    </div>
+    <div class="tags">
+      <span class="tag k">${esc(r.statut)}</span>
+      ${r.type_contact?`<span class="tag o">${esc(r.type_contact)}</span>`:''}
+      ${r.interet?`<span class="tag o">${esc(r.interet)}</span>`:''}
+      ${(r.produits||[]).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}
+      ${r.quantite?`<span class="tag">Qté : ${esc(r.quantite)}</span>`:''}
+      ${r.delai?`<span class="tag">Délai : ${esc(r.delai)}</span>`:''}
+      ${(r.prochaines_actions||[]).map(p=>`<span class="tag">→ ${esc(p)}</span>`).join('')}
+    </div>
+    ${r.notes?`<div class="note"><b>Message du visiteur :</b> ${esc(r.notes)}</div>`:''}
+    ${r.suivi?`<div class="note"><b>Suivi :</b> ${esc(r.suivi)}</div>`:''}
+    <div class="acts">
+      <a class="btn dark" href="tel:${esc(r.telephone)}" data-act="call">Appeler ${esc(r.telephone)}</a>
+      <a class="btn line" href="https://wa.me/${wa}?text=${waMsg}" target="_blank" rel="noopener" data-act="wa">WhatsApp</a>
+      ${r.email?`<a class="btn line" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('Maria Bag – suite à la FPA 2026')}" data-act="mail">E-mail</a>`:''}
+      ${r.statut==='À contacter'?`<button class="btn soft" data-act="contacted">Marquer contacté</button>`:''}
+    </div>
+    <details class="edit">
+      <summary>Mettre à jour le suivi</summary>
+      <div class="eg">
+        <div><label>Statut</label><select data-k="statut">${STATUTS.map(s=>`<option ${s===r.statut?'selected':''}>${s}</option>`).join('')}</select></div>
+        <div><label>Intérêt</label><select data-k="interet"><option value="">—</option>${Object.keys(INT_RANK).map(s=>`<option ${s===r.interet?'selected':''}>${s}</option>`).join('')}</select></div>
+        <div><label>Relancer avant le</label><input type="date" data-k="a_faire_avant" value="${r.a_faire_avant||''}"></div>
+        <div><label>Suivi par</label><input type="text" data-k="rempli_par" value="${esc(r.rempli_par)}"></div>
+        <div class="full"><label>Notes de suivi</label><textarea data-k="suivi" placeholder="Ex : appelé le 20/12, veut un devis pour 300 cabas avec logo…">${esc(r.suivi)}</textarea></div>
+        <div class="full"><button class="btn dark w" data-act="save">Enregistrer</button></div>
+      </div>
+    </details>
+  </article>`;
+}
+function render(){
+  kpis();
+  const r = filtered();
+  $('count').textContent = `${r.length} contact${r.length>1?'s':''} affiché${r.length>1?'s':''} sur ${rows.length}`;
+  $('list').innerHTML = r.length ? r.map(card).join('') : `<div class="empty">${rows.length?'Aucun contact pour ce filtre.':'Aucune fiche pour le moment. Les fiches remplies sur le site apparaîtront ici.'}</div>`;
+}
+['q','fType','fInt','sort'].forEach(id=>$(id).addEventListener('input',render));
+
+$('list').addEventListener('click', async e=>{
+  const a = e.target.closest('[data-act]'); if(!a) return;
+  const card = a.closest('.c'); const id = +card.dataset.id; const r = rows.find(x=>x.id===id);
+  const act = a.dataset.act;
+  if(act==='call' || act==='wa' || act==='mail'){
+    if(r.statut==='À contacter') save(id,{statut:'Contacté', dernier_contact:new Date().toISOString()},'Marqué « Contacté »');
+    else save(id,{dernier_contact:new Date().toISOString()},'Contact noté');
+    return;
+  }
+  if(act==='contacted'){ save(id,{statut:'Contacté', dernier_contact:new Date().toISOString()},'Marqué « Contacté »'); return; }
+  if(act==='save'){
+    const p = {};
+    card.querySelectorAll('[data-k]').forEach(el=>{ p[el.dataset.k] = el.value.trim() || null; });
+    if(!p.statut) p.statut='À contacter';
+    a.disabled = true; await save(id,p,'Suivi enregistré'); a.disabled=false;
+  }
+});
+
+/* ---------- CSV ---------- */
+$('csv').onclick = ()=>{
+  const cols = [['id','N°'],['created_at','Date'],['type_contact','Type'],['nom','Nom'],['telephone','Téléphone'],['societe','Société'],['fonction','Fonction'],['wilaya','Wilaya'],['email','E-mail'],['produits','Produits'],['quantite','Quantité'],['delai','Délai'],['interet','Intérêt'],['prochaines_actions','Prochaine action'],['a_faire_avant','Relancer avant'],['statut','Statut'],['suivi','Notes de suivi'],['notes','Message visiteur'],['rempli_par','Suivi par'],['dernier_contact','Dernier contact']];
+  const cell = v => { v = Array.isArray(v) ? v.join(', ') : (v ?? ''); v = String(v); if(/^[=+\-@]/.test(v)) v = "'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+  const lines = [cols.map(c=>cell(c[1])).join(';')].concat(filtered().map(r=>cols.map(([k])=>cell(k==='created_at'||k==='dernier_contact'?fmtDT(r[k]):r[k])).join(';')));
+  const blob = new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `contacts-FPA-2026-${today()}.csv`; a.click();
+};
+
+boot();
+</script>
+</body>
+</html>
